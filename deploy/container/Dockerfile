@@ -26,8 +26,8 @@ RUN go build -tags production -trimpath \
       -ldflags "-s -w -X github.com/rake-pro/dropwarden/internal/version.Version=${VERSION}" \
       -o /out/dropwarden-cli ./cmd/dropwarden-cli
 
-# Placeholder tag: bump to the cluster-chrome release this is verified on.
-FROM ghcr.io/rake-pro/cluster-chrome:1.0.14
+# Base: the cluster-chrome release this is verified on, pinned by tag and index digest.
+FROM ghcr.io/rake-pro/cluster-chrome:1.0.15@sha256:48018daf9c71079bbd2fed88bfb754c9857fbe346566ce4e28349d11234dc430
 ARG VERSION=0.0.0-dev
 LABEL org.opencontainers.image.title="dropwarden" \
       org.opencontainers.image.description="dropwarden headless service (Twitch/Kick drops) on Xvfb + Chrome" \
